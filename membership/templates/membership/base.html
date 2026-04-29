@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMAKB System - Member Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --sidebar-bg: #1e293b;
+            --sidebar-hover: #334155;
+            --sidebar-active: #3b82f6;
+            --content-bg: #f1f5f9;
+            --purple-header: linear-gradient(90deg, #6366f1 0%, #a855f7 100%);
+            --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        body {
+            background-color: var(--content-bg);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background-color: var(--sidebar-bg);
+            color: white;
+            position: fixed;
+            left: 0;
+            top: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .sidebar-header h4 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+        .sidebar-header p {
+            margin: 0;
+            font-size: 0.75rem;
+            opacity: 0.7;
+        }
+        .nav-link {
+            color: rgba(255,255,255,0.7);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s;
+            border-left: 4px solid transparent;
+            text-decoration: none;
+        }
+        .nav-link:hover {
+            background-color: var(--sidebar-hover);
+            color: white;
+        }
+        .nav-link.active {
+            background-color: var(--sidebar-hover);
+            color: white;
+            border-left-color: var(--sidebar-active);
+        }
+        .nav-link i {
+            width: 24px;
+            margin-right: 12px;
+            font-size: 1.1rem;
+        }
+        .main-content {
+            margin-left: 260px;
+            padding: 0;
+            min-height: 100vh;
+        }
+        .top-nav {
+            background-color: #334155;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .top-nav i {
+            font-size: 1.5rem;
+        }
+        .content-wrapper {
+            padding: 30px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            box-shadow: var(--card-shadow);
+            height: 100%;
+        }
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+        .stat-info h3 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        .stat-info p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        .table-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            margin-top: 30px;
+            overflow: hidden;
+        }
+        .table-header-purple {
+            background: var(--purple-header);
+            padding: 20px;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+        .table-search-bar {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .table thead th {
+            background-color: #f8fafc;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.025em;
+            padding: 15px 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .table tbody td {
+            padding: 15px 20px;
+            vertical-align: middle;
+            color: #1e293b;
+            font-size: 0.9rem;
+        }
+        .member-name {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+        }
+        .member-avatar {
+            width: 32px;
+            height: 32px;
+            background-color: #f1f5f9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            color: #64748b;
+        }
+        .account-badge {
+            color: #3b82f6;
+            font-weight: 500;
+        }
+        .amount-text {
+            font-weight: 700;
+            color: #10b981;
+        }
+        .occupation-badge {
+            background-color: #eff6ff;
+            color: #3b82f6;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 2px;
+            transition: all 0.2s;
+            border: none;
+            text-decoration: none;
+        }
+        .btn-view { background-color: #eff6ff; color: #3b82f6; }
+        .btn-edit { background-color: #fffbeb; color: #f59e0b; }
+        .btn-delete { background-color: #fef2f2; color: #ef4444; }
+        
+        .btn-view:hover { background-color: #3b82f6; color: white; }
+        .btn-edit:hover { background-color: #f59e0b; color: white; }
+        .btn-delete:hover { background-color: #ef4444; color: white; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-hand-holding-dollar me-2 fs-4"></i>
+                <div>
+                    <h4>BMAKB System</h4>
+                    <p>Member Management System</p>
+                </div>
+            </div>
+        </div>
+        <div class="nav flex-column mt-3">
+            <a href="{% url 'dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+            <a href="{% url 'member_create' %}" class="nav-link {% if request.resolver_match.url_name == 'member_create' %}active{% endif %}">
+                <i class="fas fa-user-plus"></i> Add Member
+            </a>
+            <a href="{% url 'member_list' %}" class="nav-link {% if request.resolver_match.url_name == 'member_list' %}active{% endif %}">
+                <i class="fas fa-users"></i> Members List
+            </a>
+            <a href="{% url 'reports' %}" class="nav-link {% if request.resolver_match.url_name == 'reports' %}active{% endif %}">
+                <i class="fas fa-chart-bar"></i> Reports
+            </a>
+            <div class="mt-auto">
+                <a href="{% url 'settings' %}" class="nav-link {% if request.resolver_match.url_name == 'settings' %}active{% endif %}">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+                <form action="{% url 'logout' %}" method="POST" id="logout-form" class="d-none">
+                    {% csrf_token %}
+                </form>
+                <a href="#" onclick="document.getElementById('logout-form').submit();" class="nav-link">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+        <div class="position-absolute bottom-0 start-0 p-3 w-100 text-center">
+            <button class="btn btn-sm btn-outline-light rounded-circle" style="width: 30px; height: 30px; padding: 0;">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="top-nav">
+            <i class="fas fa-users-cog"></i>
+        </div>
+        <div class="content-wrapper">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

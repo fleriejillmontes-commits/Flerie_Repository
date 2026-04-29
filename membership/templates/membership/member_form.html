@@ -1,0 +1,85 @@
+{% extends 'membership/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="table-card p-4 mt-0">
+            <h4 class="fw-bold mb-4 text-primary"><i class="fas fa-user-edit me-2"></i>{{ title }}</h4>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Account Number</label>
+                        {{ form.account_number }}
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">TIN</label>
+                        {{ form.tin }}
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Membership Type</label>
+                        {{ form.membership_type }}
+                    </div>
+                    <div class="col-md-8">
+                        <label class="form-label fw-semibold">Full Name</label>
+                        {{ form.name }}
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Gender</label>
+                        {{ form.gender }}
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Date of Birth</label>
+                        {{ form.date_of_birth }}
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label fw-semibold">Age</label>
+                        {{ form.age }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Occupation</label>
+                        {{ form.occupation }}
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Subscription</label>
+                        <div class="input-group">
+                            <span class="input-group-text">₱</span>
+                            {{ form.subscription }}
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">CBU Amount</label>
+                        <div class="input-group">
+                            <span class="input-group-text">₱</span>
+                            {{ form.cbu }}
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Initial Paid Up</label>
+                        <div class="input-group">
+                            <span class="input-group-text">₱</span>
+                            {{ form.initial_paid_up }}
+                        </div>
+                        <small class="text-muted">Will be added to CBU</small>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Savings</label>
+                        <div class="input-group">
+                            <span class="input-group-text">₱</span>
+                            {{ form.savings }}
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Address</label>
+                        {{ form.address }}
+                    </div>
+                </div>
+                <div class="mt-4 d-flex justify-content-between">
+                    <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary px-4">Cancel</a>
+                    <button type="submit" class="btn btn-primary px-5">Save Member</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

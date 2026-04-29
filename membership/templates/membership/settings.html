@@ -1,0 +1,64 @@
+{% extends 'membership/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="table-card p-5 mt-0">
+            <h4 class="fw-bold mb-4 text-primary"><i class="fas fa-cog me-2"></i>System Settings</h4>
+            
+            <div class="list-group list-group-flush">
+                <div class="list-group-item py-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1 fw-bold">Account Privacy</h6>
+                            <p class="text-muted small mb-0">Manage who can see your activity and profile information.</p>
+                        </div>
+                        <div class="form-check form-switch">
+                            <input class="form-check-switch" type="checkbox" checked>
+                        </div>
+                    </div>
+                </div>
+                <div class="list-group-item py-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1 fw-bold">Email Notifications</h6>
+                            <p class="text-muted small mb-0">Receive updates about new members and system reports.</p>
+                        </div>
+                        <div class="form-check form-switch">
+                            <input class="form-check-switch" type="checkbox" checked>
+                        </div>
+                    </div>
+                </div>
+                <div class="list-group-item py-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1 fw-bold">Two-Factor Authentication</h6>
+                            <p class="text-muted small mb-0">Add an extra layer of security to your account.</p>
+                        </div>
+                        <button class="btn btn-sm btn-outline-primary">Enable</button>
+                    </div>
+                </div>
+                <div class="list-group-item py-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1 fw-bold">System Theme</h6>
+                            <p class="text-muted small mb-0">Switch between light and dark mode.</p>
+                        </div>
+                        <select class="form-select form-select-sm w-auto">
+                            <option>Light Mode</option>
+                            <option>Dark Mode</option>
+                            <option>System Default</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-5 pt-4 border-top">
+                <h6 class="text-danger fw-bold mb-3">Danger Zone</h6>
+                <button class="btn btn-outline-danger btn-sm">Reset System Data</button>
+                <button class="btn btn-outline-danger btn-sm ms-2">Delete Account</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

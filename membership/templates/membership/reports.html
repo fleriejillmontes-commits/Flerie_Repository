@@ -1,0 +1,147 @@
+{% extends 'membership/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-primary"><i class="fas fa-chart-pie me-2"></i>System Reports</h2>
+    <button class="btn btn-outline-primary" onclick="window.print()"><i class="fas fa-print me-2"></i>Print Report</button>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-users"></i></div>
+            <div class="stat-info">
+                <h3>{{ total_members }}</h3>
+                <p>Total Members</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-icon bg-success bg-opacity-10 text-success"><i class="fas fa-piggy-bank"></i></div>
+            <div class="stat-info">
+                <h3>₱{{ total_savings|floatformat:2 }}</h3>
+                <p>Total Savings</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-icon bg-info bg-opacity-10 text-info"><i class="fas fa-chart-line"></i></div>
+            <div class="stat-info">
+                <h3>₱{{ total_cbu|floatformat:2 }}</h3>
+                <p>Total CBU</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="table-card p-4 mt-0">
+            <h5 class="fw-bold mb-4">Gender Distribution</h5>
+            <canvas id="genderChart" height="250"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="table-card p-4 mt-0">
+            <h5 class="fw-bold mb-4">Membership Type</h5>
+            <canvas id="membershipChart" height="250"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="table-card p-4 mt-0">
+            <h5 class="fw-bold mb-4">Top Occupations</h5>
+            <canvas id="occupationChart" height="250"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="table-card p-4 mt-0">
+            <h5 class="fw-bold mb-4">Top Locations</h5>
+            <canvas id="locationChart" height="250"></canvas>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="table-card p-4 mt-0">
+            <h5 class="fw-bold mb-4">Monthly Registration Trends</h5>
+            <canvas id="trendsChart" height="300"></canvas>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Gender Chart
+    new Chart(document.getElementById('genderChart'), {
+        type: 'doughnut',
+        data: {
+            labels: [{% for item in gender_data %}'{{ item.gender }}',{% endfor %}],
+            datasets: [{
+                data: [{% for item in gender_data %}{{ item.count }},{% endfor %}],
+                backgroundColor: ['#3b82f6', '#ec4899', '#10b981']
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+    });
+
+    // Membership Type Chart
+    new Chart(document.getElementById('membershipChart'), {
+        type: 'pie',
+        data: {
+            labels: [{% for item in membership_data %}'{{ item.membership_type }}',{% endfor %}],
+            datasets: [{
+                data: [{% for item in membership_data %}{{ item.count }},{% endfor %}],
+                backgroundColor: ['#8b5cf6', '#f59e0b']
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+    });
+
+    // Occupation Chart
+    new Chart(document.getElementById('occupationChart'), {
+        type: 'bar',
+        data: {
+            labels: [{% for item in occupation_data %}'{{ item.occupation }}',{% endfor %}],
+            datasets: [{
+                label: 'Members',
+                data: [{% for item in occupation_data %}{{ item.count }},{% endfor %}],
+                backgroundColor: '#3b82f6'
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+    });
+
+    // Location Chart
+    new Chart(document.getElementById('locationChart'), {
+        type: 'bar',
+        indexAxis: 'y',
+        data: {
+            labels: [{% for item in location_data %}'{{ item.address }}',{% endfor %}],
+            datasets: [{
+                label: 'Members',
+                data: [{% for item in location_data %}{{ item.count }},{% endfor %}],
+                backgroundColor: '#10b981'
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+    });
+
+    // Trends Chart
+    new Chart(document.getElementById('trendsChart'), {
+        type: 'line',
+        data: {
+            labels: [{% for item in trends_data %}'{{ item.month|date:"M Y" }}',{% endfor %}],
+            datasets: [{
+                label: 'New Registrations',
+                data: [{% for item in trends_data %}{{ item.count }},{% endfor %}],
+                borderColor: '#3b82f6',
+                tension: 0.3,
+                fill: true,
+                backgroundColor: 'rgba(59, 130, 246, 0.1)'
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+    });
+</script>
+{% endblock %}
